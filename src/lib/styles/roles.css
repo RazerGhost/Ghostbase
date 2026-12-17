@@ -422,6 +422,13 @@
 	/* ── Log stream ──────────────────────────────────────────────────────
 	   The devlog index (design.md § Lists): date, length, title, tags on one
 	   line. Collapses to two lines once the columns stop fitting. */
+	/* Year label opening each group in a log stream (design.md § Lists): the
+	   only non-entry line in the stream, dimmed so it reads as chrome. */
+	.stream-year {
+		padding: var(--space-3) var(--space-3) 0;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
 	.stream-row {
 		display: grid;
 		grid-template-columns: 116px 62px minmax(0, 1fr) 220px;

@@ -27,26 +27,42 @@
 			year: 'numeric'
 		});
 	}
+
+	// Entries arrive newest-first; group them under a mono year label so the
+	// log stays scannable once it spans more than one year (design.md § Lists).
+	const groups = $derived.by(() => {
+		const byYear = new Map<string, typeof entries>();
+		for (const entry of entries) {
+			const year = entry.date.slice(0, 4);
+			const group = byYear.get(year) ?? [];
+			group.push(entry);
+			byYear.set(year, group);
+		}
+		return [...byYear.entries()];
+	});
 </script>
 
 <div class="rule">
-	{#each entries as entry (entry.slug)}
-		{@const series = seriesInfo[entry.slug]}
-		<a href={`/devlog/${entry.slug}`} class="entry stream-row">
-			<span class="mono">{formatDate(entry.date)}</span>
-			<span class="mono stream-row__len">{entry.readingTime} min</span>
-			<span class="min-w-0">
-				<span class="stream-row__title entry__title block">{entry.title}</span>
-				{#if series}
-					<span class="mono mono--accent mt-1 block">
-						{entry.series} · part {series.part} of {series.total}
-					</span>
-				{/if}
-			</span>
-			<span class="mono stream-row__tags truncate text-right">
-				{entry.tags.join('  ')}
-			</span>
-		</a>
+	{#each groups as [year, yearEntries] (year)}
+		<p class="stream-year mono">{year}</p>
+		{#each yearEntries as entry (entry.slug)}
+			{@const series = seriesInfo[entry.slug]}
+			<a href={`/devlog/${entry.slug}`} class="entry stream-row">
+				<span class="mono">{formatDate(entry.date)}</span>
+				<span class="mono stream-row__len">{entry.readingTime} min</span>
+				<span class="min-w-0">
+					<span class="stream-row__title entry__title block">{entry.title}</span>
+					{#if series}
+						<span class="mono mono--accent mt-1 block">
+							{entry.series} · part {series.part} of {series.total}
+						</span>
+					{/if}
+				</span>
+				<span class="mono stream-row__tags truncate text-right">
+					{entry.tags.join('  ')}
+				</span>
+			</a>
+		{/each}
 	{:else}
 		<p class="meta py-6">{empty}</p>
 	{/each}

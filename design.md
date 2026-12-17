@@ -189,7 +189,7 @@ decision, not a default:
 
 | Page | Shape | Role |
 |---|---|---|
-| Devlog | **log stream** — hash, date, length, title, tags on one line | `.stream-row` |
+| Devlog | **log stream** — year label, then date, length, title, tags on one line per post | `.stream-row` |
 | Watchlist | **shelves** — a horizontal row of posters per status | `.shelf` |
 | Listens | **ranking as type** — serif numeral, name, a written line, the count | `.rank` |
 | (side lists) | **ledger** — a name and a figure on one hairline, no numeral | `.ledger` |

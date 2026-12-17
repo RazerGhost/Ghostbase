@@ -24,6 +24,6 @@ Plugins add what a business needs, like appointments or a shop, and frontends re
 it over an API in Astro, Next.js, Nuxt, SvelteKit or plain HTTP. I also build on
 it for clients.
 
-SHADE is still young. It's pre-release, its data formats and APIs can still change,
-and its repositories go public at the first release. The project itself lives at
+SHADE is still young. It's pre-release, its data formats and APIs can still
+change. The project itself lives at
 [shadehq.dev](https://shadehq.dev).

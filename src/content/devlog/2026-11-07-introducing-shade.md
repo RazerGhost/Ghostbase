@@ -6,7 +6,8 @@ excerpt: SHADE is self-hosted software for client sites. It is pre-release and s
 draft: false
 ---
 
-Update, 19 November 2026: SHADE is now open source under Apache-2.0, a project in its own right for the businesses that run it. Some wording below is out of date.
+Update, 19 November 2026: SHADE is now open source under Apache-2.0 — see
+[SHADE is open source](/devlog/2026-11-19-shade-is-open-source).
 
 Most of my time lately goes into SHADE.
 
@@ -20,6 +21,6 @@ reads its content over an API.
 The client owns their instance. There are no licence keys and no outside
 services. Another developer can take it over without asking me.
 
-It isn't ready yet. Formats and APIs still change, and the code stays private
-until the first stable release. There's a [project page](/projects/shade) for
-now, and I'll write more when there's something to try.
+It isn't ready yet. Formats and APIs still change. There's a
+[project page](/projects/shade) for now, and I'll write more when there's
+something to try.
