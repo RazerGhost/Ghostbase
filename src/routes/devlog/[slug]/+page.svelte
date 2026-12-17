@@ -50,7 +50,7 @@
 
 <main class="page">
 	<div class="{hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16' : ''}">
-		<div class="measure">
+		<div class="measure {!hasToc ? 'mx-auto' : ''}">
 			<a href="/devlog" class="link flex items-center gap-1 text-sm text-primary hover:opacity-85">
 				<ArrowLeft size={15} aria-hidden="true" /> Devlog
 			</a>
@@ -58,7 +58,7 @@
 	</div>
 
 	<div class="{hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-16' : ''}">
-	<article class="measure mt-4">
+	<article class="measure mt-4 {!hasToc ? 'mx-auto' : ''}">
 		{#if data.entry.draft}
 			<p
 				class="mb-4 inline-block rounded-full border border-warn/40 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-warn"
@@ -179,7 +179,7 @@
 
 	{#if data.related.length}
 		<div class="mt-12 {hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16' : ''}">
-			<div class="measure">
+			<div class="measure {!hasToc ? 'mx-auto' : ''}">
 				<p class="label label--strong">More like this</p>
 				<div class="mt-4 grid gap-4">
 					{#each data.related as entry (entry.slug)}
