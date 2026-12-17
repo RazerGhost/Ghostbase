@@ -132,7 +132,7 @@
 			{@html data.entry.html}
 		</div>
 
-		<div class="h-56" aria-hidden="true"></div>
+		<div class="h-24" aria-hidden="true"></div>
 	</article>
 
 	{#if hasToc}
