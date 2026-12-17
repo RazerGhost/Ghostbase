@@ -143,38 +143,43 @@
 	</div>
 
 	{#if data.older || data.newer}
-		<nav class="mt-12 grid gap-4 sm:grid-cols-2" aria-label="Post navigation">
-			{#if data.older}
-				<a
-					href="/devlog/{data.older.slug}"
-					class="card card--interactive group block rounded-lg border border-border bg-surface p-5 {!data.newer
-						? 'sm:col-span-2'
-						: ''}"
-				>
-					<span class="meta flex items-center gap-1 uppercase tracking-wide">
-						<ArrowLeft size={12} aria-hidden="true" /> Older
-					</span>
-					<span class="mt-2 block text-base font-semibold text-white group-hover:text-primary">
-						{data.older.title}
-					</span>
-				</a>
-			{/if}
-			{#if data.newer}
-				<a
-					href="/devlog/{data.newer.slug}"
-					class="card card--interactive group block rounded-lg border border-border bg-surface p-5 sm:text-right {!data.older
-						? 'sm:col-span-2'
-						: ''}"
-				>
-					<span class="meta flex items-center gap-1 uppercase tracking-wide sm:justify-end">
-						Newer <ArrowRight size={12} aria-hidden="true" />
-					</span>
-					<span class="mt-2 block text-base font-semibold text-white group-hover:text-primary">
-						{data.newer.title}
-					</span>
-				</a>
-			{/if}
-		</nav>
+		<div class="{hasToc ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16' : ''}">
+			<nav
+				class="measure mt-12 grid gap-4 sm:grid-cols-2 {!hasToc ? 'mx-auto' : ''}"
+				aria-label="Post navigation"
+			>
+				{#if data.older}
+					<a
+						href="/devlog/{data.older.slug}"
+						class="card card--interactive group flex items-baseline gap-3 rounded-lg border border-border bg-surface px-4 py-3 {!data.newer
+							? 'sm:col-span-2'
+							: ''}"
+					>
+						<span class="meta flex shrink-0 items-center gap-1 uppercase tracking-wide">
+							<ArrowLeft size={12} aria-hidden="true" /> Older
+						</span>
+						<span class="min-w-0 truncate text-base font-semibold text-white group-hover:text-primary">
+							{data.older.title}
+						</span>
+					</a>
+				{/if}
+				{#if data.newer}
+					<a
+						href="/devlog/{data.newer.slug}"
+						class="card card--interactive group flex items-baseline gap-3 rounded-lg border border-border bg-surface px-4 py-3 sm:flex-row-reverse sm:text-right {!data.older
+							? 'sm:col-span-2'
+							: ''}"
+					>
+						<span class="meta flex shrink-0 items-center gap-1 uppercase tracking-wide sm:justify-end">
+							Newer <ArrowRight size={12} aria-hidden="true" />
+						</span>
+						<span class="min-w-0 truncate text-base font-semibold text-white group-hover:text-primary">
+							{data.newer.title}
+						</span>
+					</a>
+				{/if}
+			</nav>
+		</div>
 	{/if}
 
 	{#if data.related.length}
